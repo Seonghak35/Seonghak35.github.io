@@ -1,14 +1,27 @@
-{% assign repo_url =  include.repository | split: '/' %}
+{% assign repo_url = include.repository | split: '/' %}
 
 {% if site.data.repositories.github_users contains repo_url.first %}
-  {% assign show_owner = false %}
+  {% assign repo_name = repo_url[1] %}
 {% else %}
-  {% assign show_owner = true %}
+  {% assign repo_name = include.repository %}
 {% endif %}
 
-<div class="repo p-2 text-center">
-  <a href="https://github.com/{{ include.repository }}">
-    <img class="repo-img-light w-100" alt="{{ include.repository }}" src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_light }}&show_owner={{ show_owner }}">
-    <img class="repo-img-dark w-100" alt="{{ include.repository }}" src="https://github-readme-stats.vercel.app/api/pin/?username={{ repo_url[0] }}&repo={{ repo_url[1] }}&theme={{ site.repo_theme_dark }}&show_owner={{ show_owner }}">
+{% comment %}
+  Self-rendered card (replaces github-readme-stats images, whose public instance went down).
+  Name and link are static; description/language/stars/forks are filled in by
+  assets/js/repo-cards.js from the GitHub API, and the card stays usable if that fails.
+{% endcomment %}
+<div class="repo p-2">
+  <a class="repo-card" href="https://github.com/{{ include.repository }}" data-repo="{{ include.repository }}">
+    <div class="repo-card-title">
+      <i class="fa-solid fa-book-bookmark"></i>
+      <span>{{ repo_name }}</span>
+    </div>
+    <p class="repo-card-desc"></p>
+    <div class="repo-card-meta">
+      <span class="repo-card-lang" hidden><span class="repo-card-lang-dot"></span><span class="repo-card-lang-name"></span></span>
+      <span class="repo-card-stars" hidden><i class="fa-regular fa-star"></i> <span></span></span>
+      <span class="repo-card-forks" hidden><i class="fa-solid fa-code-fork"></i> <span></span></span>
+    </div>
   </a>
 </div>

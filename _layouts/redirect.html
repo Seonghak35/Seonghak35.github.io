@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+{%- if page.nav_url contains '://' -%}
+  {%- assign target = page.nav_url -%}
+{%- else -%}
+  {%- assign target = page.nav_url | relative_url -%}
+{%- endif -%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting…</title>
+    <link rel="canonical" href="{{ target }}">
+    <meta http-equiv="refresh" content="0; url={{ target }}">
+    <meta name="robots" content="noindex">
+    <script>location.replace("{{ target }}");</script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="{{ target }}">{{ target }}</a>…</p>
+  </body>
+</html>
