@@ -23,6 +23,16 @@
               {%- assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' -%}
             {%- endif -%}
             <abbr class="badge" {% if venue_style %}{{venue_style}}{% endif %}><a href="{{site.data.venues[entry.abbr].url}}">{{entry.abbr}}</a></abbr>
+            {%- assign venue = site.data.venues[entry.abbr] -%}
+            {%- if venue.impact_factor or venue.jcr or venue.acceptance_rate or venue.h5_index -%}
+            <div class="venue-metrics"{% if venue.color != blank %} style="--venue-color:{{ venue.color }}"{% endif %}>
+              {%- if venue.impact_factor -%}<div class="metric"><span class="label">IF</span><span class="value">{{ venue.impact_factor }}</span></div>{%- endif -%}
+              {%- if venue.jcr -%}<div class="metric"><span class="label">JCR</span><span class="value">{{ venue.jcr }}</span></div>{%- endif -%}
+              {%- if venue.acceptance_rate -%}<div class="metric"><span class="label">Accept.</span><span class="value">{{ venue.acceptance_rate }}</span></div>{%- endif -%}
+              {%- if venue.h5_index -%}<div class="metric"><span class="label">h5-index</span><span class="value">{{ venue.h5_index }}</span></div>{%- endif -%}
+              {%- if venue.jcr_year -%}<div class="year">JCR {{ venue.jcr_year }}</div>{%- endif -%}
+            </div>
+            {%- endif -%}
           {%- else -%}
             <abbr class="badge">{{entry.abbr}}</abbr>
           {%- endif -%}

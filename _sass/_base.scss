@@ -737,8 +737,45 @@ footer.sticky-bottom {
       }
 
       .abbr {
-        height: 2rem;
+        min-height: 2rem;
         margin-bottom: 0.5rem;
+
+        .venue-metrics {
+          --venue-color: var(--global-theme-color);
+          display: inline-block;
+          min-width: 6.5rem;
+          margin-top: 0.35rem;
+          padding: 0.3rem 0.55rem;
+          border: 1px solid var(--venue-color);
+          border-left-width: 3px;
+          border-radius: 0.25rem;
+          background-color: color-mix(in srgb, var(--venue-color) 8%, transparent);
+          font-size: 0.72rem;
+          line-height: 1.45;
+          text-align: left;
+
+          .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
+          }
+
+          .label {
+            color: var(--global-text-color-light);
+            font-weight: 600;
+          }
+
+          .value {
+            color: var(--global-text-color);
+            font-weight: 700;
+          }
+
+          .year {
+            margin-top: 0.1rem;
+            font-size: 0.62rem;
+            color: var(--global-text-color-light);
+          }
+        }
 
         abbr {
           display: inline-block;

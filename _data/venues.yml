@@ -1,42 +1,68 @@
 "ISPRS P&RS":
         url: https://www.sciencedirect.com/journal/isprs-journal-of-photogrammetry-and-remote-sensing
         color: "#8a6734"
+        impact_factor: "12.9"
+        jcr: "Top 0.7%"
+        jcr_year: "2025"
 
 "ESWA":
         url: https://www.sciencedirect.com/journal/expert-systems-with-applications
         color: "#055777"
+        impact_factor: "9.4"
+        jcr: "Top 5%"
+        jcr_year: "2025"
 
 "CVPR26":
         url: https://cvpr.thecvf.com/
         color: "#1b427d"
+        acceptance_rate: "25%"
+        h5_index: "450"
 
 "WACV26":
         color: "#212529"
         url: https://wacv.thecvf.com/
+        acceptance_rate: "33%"
+        h5_index: "131"
 
 "WACV24":
         color: "#2775bc"
         url: https://wacv2024.thecvf.com/
+        acceptance_rate: "41%"
+        h5_index: "131"
 
 "EAAI":
         url: https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence
         color: "#583675"
+        impact_factor: "8.0"
+        jcr: "Top 2.5%"
+        jcr_year: "2024"
 
 "TKDE":
         url: https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=69
         color: "#14303e"
+        impact_factor: "8.9"
+        jcr: "Top 1.8%"
+        jcr_year: "2023"
 
 "KBS":
         url: https://www.sciencedirect.com/journal/knowledge-based-systems
         color: "#efe20b"
+        impact_factor: "8.8"
+        jcr: "Top 12.8%"
+        jcr_year: "2022"
 
 "IJASS":
         url: https://link.springer.com/journal/42405
         color: "#013350"
+        impact_factor: "1.2"
+        jcr_year: "2021"
 
 "Ocean Eng.":
         url: https://www.sciencedirect.com/journal/ocean-engineering
         color: "#0e173f"
+        impact_factor: "5.0"
+        jcr: "Top 4%"
+        jcr_year: "2022"
 
 "arXiv":
         url: https://arxiv.org/
